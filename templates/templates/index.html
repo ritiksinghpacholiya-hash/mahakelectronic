@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Mahak Electronic Dashboard</title>
+
+<style>
+
+body{
+font-family:Arial;
+background:#f2f2f2;
+padding:20px;
+}
+
+input{
+padding:8px;
+margin:5px;
+}
+
+button{
+padding:8px 15px;
+background:green;
+color:white;
+border:none;
+}
+
+table{
+width:100%;
+margin-top:20px;
+border-collapse:collapse;
+}
+
+th,td{
+border:1px solid #ccc;
+padding:10px;
+text-align:center;
+}
+
+th{
+background:#333;
+color:white;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h2>Mahak Electronic Dashboard</h2>
+
+<h3>Total Sales Today: ₹ {{total}}</h3>
+
+<form method="POST">
+
+<input name="name" placeholder="Customer Name" required>
+
+<input name="mobile" placeholder="Mobile" required>
+
+<input name="address" placeholder="Address">
+
+<input name="item" placeholder="Item">
+
+<input name="price" placeholder="Price">
+
+<button type="submit">Save</button>
+
+</form>
+
+<br>
+
+<form method="GET">
+
+<input name="search" placeholder="Search Mobile">
+
+<button type="submit">Search</button>
+
+</form>
+
+<br>
+
+<a href="/export">Export CSV</a>
+
+<br><br>
+
+<table>
+
+<tr>
+<th>ID</th>
+<th>Name</th>
+<th>Mobile</th>
+<th>Address</th>
+<th>Item</th>
+<th>Price</th>
+<th>Date</th>
+<th>Delete</th>
+</tr>
+
+{% for row in data %}
+
+<tr>
+
+<td>{{row[0]}}</td>
+<td>{{row[1]}}</td>
+<td>{{row[2]}}</td>
+<td>{{row[3]}}</td>
+<td>{{row[4]}}</td>
+<td>{{row[5]}}</td>
+<td>{{row[6]}}</td>
+
+<td>
+
+<a href="/delete/{{row[0]}}">
+<button style="background:red">Delete</button>
+</a>
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+<br>
+
+<center>
+
+Designed by Ritik Kalota 2026
+
+</center>
+
+</body>
+</html>
