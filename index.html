@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Mahak Electronic</title>
+
+<style>
+
+body{font-family:Arial;margin:20px;background:#f2f2f2}
+
+h1{text-align:center}
+
+.card{background:white;padding:15px;margin:10px;border-radius:10px}
+
+input{padding:10px;margin:5px;width:95%}
+
+button{padding:8px 12px;background:green;color:white;border:none}
+
+table{width:100%;border-collapse:collapse;margin-top:20px;background:white}
+
+th,td{border:1px solid #ddd;padding:8px;text-align:center}
+
+th{background:#333;color:white}
+
+.delete{background:red}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>Mahak Electronic Dashboard</h1>
+
+<div class="card">
+
+<h3>Total Sales Today: ₹ {{total}}</h3>
+
+</div>
+
+<div class="card">
+
+<form method="POST">
+
+<input name="name" placeholder="Customer Name">
+
+<input name="mobile" placeholder="Mobile">
+
+<input name="address" placeholder="Address">
+
+<input name="item" placeholder="Item">
+
+<input name="price" placeholder="Price">
+
+<br><br>
+
+<button>Save</button>
+
+</form>
+
+</div>
+
+<div class="card">
+
+<input id="search" placeholder="Search Mobile" onkeyup="search()">
+
+<a href="/export"><button>Export CSV</button></a>
+
+<button onclick="window.print()">Print</button>
+
+</div>
+
+<table id="table">
+
+<tr>
+<th>ID</th>
+<th>Name</th>
+<th>Mobile</th>
+<th>Address</th>
+<th>Item</th>
+<th>Price</th>
+<th>Date</th>
+<th>Delete</th>
+</tr>
+
+{% for row in data %}
+
+<tr>
+
+<td>{{row[0]}}</td>
+<td>{{row[1]}}</td>
+<td>{{row[2]}}</td>
+<td>{{row[3]}}</td>
+<td>{{row[4]}}</td>
+<td>{{row[5]}}</td>
+<td>{{row[6]}}</td>
+
+<td>
+
+<form action="/delete/{{row[0]}}" method="POST">
+<button class="delete">Delete</button>
+</form>
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+<footer>
+
+<hr>
+
+<p style="text-align:center">Designed by Ritik Kalota 2026</p>
+
+</footer>
+
+<script>
+
+function search(){
+
+var input=document.getElementById("search");
+var filter=input.value.toUpperCase();
+var table=document.getElementById("table");
+var tr=table.getElementsByTagName("tr");
+
+for(var i=1;i<tr.length;i++){
+
+var td=tr[i].getElementsByTagName("td")[2];
+
+if(td){
+
+var txt=td.textContent;
+
+if(txt.toUpperCase().indexOf(filter)>-1){
+tr[i].style.display="";
+}else{
+tr[i].style.display="none";
+}
+
+}
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
